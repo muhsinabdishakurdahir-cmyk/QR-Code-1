@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fcsqr-backend
+spec:
+  replicas: 3 # Scale garee: 3 servers oo isku eg
+  selector:
+    matchLabels:
+      app: fcsqr-backend
+  template:
+    metadata:
+      labels:
+        app: fcsqr-backend
+    spec:
+      containers:
+      - name: fcsqr-node-app
+        image: fcsqr/backend:latest
+        ports:
+        - containerPort: 3000
+        env:
+        - name: DATABASE_URL
+          value: "postgres://fcsqr_user:password123@postgres-service:5432/fcsqr_db"
