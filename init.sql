@@ -1,6 +1,7 @@
 CREATE TABLE IF NOT EXISTS customers (
     id SERIAL PRIMARY KEY,
     email VARCHAR(255) UNIQUE NOT NULL,
+    password VARCHAR(255),
     google_id VARCHAR(255),
     is_admin BOOLEAN DEFAULT FALSE,
     is_vip BOOLEAN DEFAULT FALSE,
